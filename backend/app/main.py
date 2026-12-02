@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.database import db_manager
+from prometheus_fastapi_instrumentator import Instrumentator
 
 from app.extractors import whale_agent, news_agent, macro_agent
 
@@ -61,6 +62,8 @@ async def lifespan(app: FastAPI):
 #1. Create the instance of server, your name is App
 
 app = FastAPI(title="Solana Data API", lifespan=lifespan)
+#prometheus.
+Instrumentator().instrument(app).expose(app)
 #configurate the middleware to Cors
 origins = [
     "http://localhost:5173",

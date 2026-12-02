@@ -3,3 +3,4 @@ schedule==1.2.2
 fastapi
 uvicorn
 requests
+prometheus-fastapi-instrumentator

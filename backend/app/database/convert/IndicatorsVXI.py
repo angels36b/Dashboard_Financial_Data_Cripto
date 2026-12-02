@@ -2,14 +2,15 @@ import yfinance as yf
 import requests
 import pandas as pd
 from pathlib import Path
-from dotenv import load_dotenv
+
+from dotenv import load_dotenv, find_dotenv
 import os
 
 # ==========================================
 # CONFIGURACIÓN INICIAL
 # ==========================================
 # Carga las variables de entorno (incluida tu FRED_API_KEY) desde el archivo .env
-load_dotenv(Path(__file__).parent.parent.parent / '.env')
+load_dotenv(find_dotenv())
 FRED_API_KEY = os.getenv('FRED_API_KEY')
 
 # Define la fecha de inicio que coincide con tus datos de BTC y Solana
