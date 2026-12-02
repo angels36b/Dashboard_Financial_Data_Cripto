@@ -1,6 +1,6 @@
 feedparser==6.0.11
 schedule==1.2.2
-fastapi
-uvicorn
-requests
-prometheus-fastapi-instrumentator
+fastapi==0.115.0
+uvicorn==0.30.6
+requests==2.32.3
+prometheus-fastapi-instrumentator==7.0.0

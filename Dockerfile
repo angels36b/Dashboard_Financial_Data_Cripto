@@ -6,7 +6,7 @@ WORKDIR /app
 
 #Copy the dependency configuration files.
 COPY package*.json ./
-RUN rm -f package-lock.json && npm install
+RUN npm install -g npm@11 && rm -f package-lock.json && npm install
 
 #Copy all the React cod
 COPY . .
