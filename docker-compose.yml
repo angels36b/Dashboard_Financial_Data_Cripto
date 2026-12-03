@@ -1,17 +1,49 @@
-
-
-services: 
+services:
   backend:
     build: ./backend
+    environment:
+      IMPL: ${IMPL:-a}
+      DATA_MODE: ${DATA_MODE:-offline}
     ports:
       - "8000:8000"
-    volumes:
-      - ./backend:/app
-  
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 1g
+
   frontend:
     build: .
     ports:
       - "5173:5173"
- 
     depends_on:
       - backend
+    profiles: ["ui"]
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    ports:
+      - "8080:8080"
+
+  load:
+    image: locustio/locust:2.31.5
+    volumes:
+      - ./load:/mnt/locust
+      - ./results/raw:/results
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+    profiles: ["run"]

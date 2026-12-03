@@ -1,0 +1,9 @@
+name: solana-agents-sync-vs-async
+seed: 20261204
+factors:
+  impl: [a, b]
+  users: [20, 80]
+repetitions: 10
+warmup_seconds: 10
+duration_seconds: 20
+randomize_order: true
