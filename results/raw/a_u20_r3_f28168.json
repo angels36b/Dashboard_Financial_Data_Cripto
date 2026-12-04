@@ -1,0 +1,19 @@
+{
+  "run_id": "a_u20_r3_f28168",
+  "experiment_mode": "main",
+  "params": {
+    "impl": "a",
+    "users": 20
+  },
+  "repetition": 3,
+  "seed": 20261204,
+  "git_commit": "d494e401fe8976135de98ec16a5f4fd02a7b3ecd",
+  "git_dirty": true,
+  "images": "[{\"ID\":\"sha256:f6639335d34a77d9d9db382b92eeb7fc00934be8eae81dbc03b31cfe90411a94\",\"ContainerName\":\"solana-dashboard-prometheus-1\",\"Repository\":\"prom/prometheus\",\"Tag\":\"v2.54.1\",\"Platform\":\"linux/amd64\",\"Size\":108262778,\"LastTagTime\":\"2026-12-03T14:17:13.427344878Z\"},{\"ID\":\"sha256:3cde6faf0791ebf7b41d6f8ae7145466fed712ea6f252c935294d2608b1af388\",\"ContainerName\":\"solana-dashboard-cadvisor-1\",\"Repository\":\"gcr.io/cadvisor/cadvisor\",\"Tag\":\"v0.49.1\",\"Platform\":\"linux/amd64\",\"Size\":32796371,\"LastTagTime\":\"2026-12-03T14:17:07.727346822Z\"},{\"ID\":\"sha256:648470d91b6ff0c8d1aeb8a7fb916e926737d87192e5c61fb7e173ef24b42fa1\",\"ContainerName\":\"solana-dashboard-frontend-1\",\"Repository\":\"solana-dashboard-frontend\",\"Tag\":\"latest\",\"Platform\":\"linux/amd64\",\"Size\":163514431,\"LastTagTime\":\"2026-12-02T06:04:58.348726796Z\"},{\"ID\":\"sha256:425a287e18f5cec4e76c9dfb5a2a312705487b596cb2a3614db17363fad8fc13\",\"ContainerName\":\"solana-dashboard-backend-1\",\"Repository\":\"solana-dashboard-backend\",\"Tag\":\"latest\",\"Platform\":\"linux/amd64\",\"Size\":260528379,\"LastTagTime\":\"2026-12-03T16:02:19.257604098Z\"}]",
+  "host": {
+    "os": "Windows-10-10.0.26200-SP0",
+    "cpu_count": 12,
+    "machine": "AMD64"
+  },
+  "started_at": "2026-12-03T16:55:10.938376+00:00"
+}

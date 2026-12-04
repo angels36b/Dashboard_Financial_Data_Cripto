@@ -13,8 +13,9 @@ def ci95(x):
     arr = np.asarray(x)
     if len(arr) < 2 or np.all(arr == arr[0]):
         return float(np.median(arr)), float(np.median(arr))
-    res = stats.bootstrap((arr,), np.median, confidence_level=0.95, random_state=0)
+    res = stats.bootstrap((arr,), np.median, confidence_level=0.95, method="percentile", random_state=0)
     return float(res.confidence_interval.low), float(res.confidence_interval.high)
+
 
 
 def cliffs_delta(a, b):
